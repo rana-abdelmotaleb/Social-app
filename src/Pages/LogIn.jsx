@@ -1,0 +1,135 @@
+import { addToast, Button, Form, Input } from "@heroui/react";
+import React, { useContext, useEffect, useState } from "react";
+import style from "./wave.module.css";
+import { Link } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { logInSchema } from "../Schema/LogInScema";
+import { logInApis } from "../Survices/Survices";
+import { useNavigate } from "react-router-dom";
+import bgImage from './../assets/back.jpg'
+import { AuthContext } from "../Context/AuthContextProvider";
+
+export default function LogIn() {
+  const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(false);
+  const [erroeMessage, setErroeMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+    const { setIsLoggedIn } = useContext(AuthContext); // ✅ هنا ضيفنا الكونتكست
+
+  useEffect(() => {
+    if (successMessage) {
+      addToast({
+        // title: "Success",
+        description: successMessage,
+        color: "success",
+        timeout: 3000,
+      });
+    }
+  }, [successMessage]);
+
+  useEffect(() => {
+    if (erroeMessage) {
+      addToast({
+        title: "Error",
+        description: erroeMessage,
+        color: "danger",
+        timeout: 3000,
+      });
+    }
+  }, [erroeMessage]);
+
+  const {
+    handleSubmit,
+    register,
+    formState: { errors },
+    
+  } = useForm({
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+    resolver: zodResolver(logInSchema),
+    mode:'onBlur'
+
+  });
+
+  async function handleLogin(formData) {
+    setIsLoading(true);
+    const data = await logInApis(formData);
+    setIsLoading(false);
+    if (data.message =="success") {
+      setErroeMessage("");
+      setSuccessMessage(data.message);
+      localStorage.setItem("token",data.token)
+        setIsLoggedIn(true);
+      setTimeout(() => {
+        navigate(location.pathname);
+      }, 1000);
+    } else {
+           setErroeMessage(data.error);
+      setSuccessMessage("");
+     
+    }
+    console.log(data);
+  }
+  return (
+     <div   className="min-h-screen grid grid-cols-1 lg:grid-cols-2 items-center bg-cover bg-center px-6 lg:px-16 py-10 "
+      style={{
+        backgroundImage: `url(${bgImage})`,
+      }}
+    >
+      {/* welcome */}
+      <div className="text-gray-300 text-center max-w-lg">
+        <h1 className="text-5xl font-bold mb-6 drop-shadow-lg">  Welcome back! </h1>
+        <p className="text-lg leading-relaxed drop-shadow-md pb-10">
+       Log in to your account to continue. Enter your email and password on the right to access your dashboard.
+        </p>
+      </div>
+
+      
+
+      <Form onSubmit={handleSubmit(handleLogin)}className="flex justify-center lg:justify-end w-full">
+      <div className="bg-white/95 backdrop-blur-md p-6 lg:p-8 rounded-2xl shadow-lg space-y-3 w-full max-w-md lg:max-w-xl lg:me-20">
+          <h1 className="text-3xl font-bold text-center text-gray-800 mb-4 tracking-wide">
+            Login Form
+          </h1>
+          <Input
+            variant="bordered"
+            label="Email"
+            type="emil"
+            {...register("email")}
+            // placeholder="Enter your name"
+            isInvalid={Boolean(errors.email?.message)}
+            errorMessage={errors.email?.message}
+          />
+          <Input
+            variant="bordered"
+            label="Password"
+            type="password"
+            {...register("password")}
+            // placeholder="Enter your password"
+            isInvalid={Boolean(errors.password?.message)}
+            errorMessage={errors.password?.message}
+          />
+
+          <Button
+            isLoading={isLoading}
+            type="submit"
+             className="w-full bg-linear-to-tr from-blue-500 to-blue-900 text-white shadow-lg cursor-pointer"
+            radius="full"
+          >
+            log in
+          </Button>
+
+          <p>
+            U don't have an account?{" "}
+            <Link to={"/register"} className="text-primary-500">
+              Create an account
+            </Link>
+          </p>
+        </div>
+      </Form>
+    </div>
+  );
+}
