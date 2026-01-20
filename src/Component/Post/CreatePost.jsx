@@ -48,7 +48,7 @@ export default function CreatePost({ callBack }) {
   }
 
   return (
-    <div className="bg-white dark:bg-[#0d0e14] rounded-lg shadow-md p-6 my-6">
+    <div className="bg-white dark:bg-[#0d0e14] rounded-lg shadow-md p-6 my-6 max-sm:my-2">
       {showForm ? (
         <form className="space-y-4" onSubmit={handleCreatePost}>
           {/* Caption Input */}

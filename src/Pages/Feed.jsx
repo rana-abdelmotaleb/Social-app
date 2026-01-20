@@ -20,7 +20,7 @@ export default function Feed() {
     getAllPosts();
   }, []);
   return (
-    <div className="grid gap-3 max-w-2xl container mx-auto">
+    <div className="grid gap-3 max-w-2xl container mx-auto max-sm:px-4">
       {isLoading ? (
         <Loading />
       ) : (
