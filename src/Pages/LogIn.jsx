@@ -15,7 +15,7 @@ export default function LogIn() {
   const [isLoading, setIsLoading] = useState(false);
   const [erroeMessage, setErroeMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
-  const { setIsLoggedIn } = useContext(AuthContext); // ✅ هنا ضيفنا الكونتكست
+  const { setIsLoggedIn } = useContext(AuthContext);
   const { isloaded, setIsloaded } = useState(false);
 
   useEffect(() => {

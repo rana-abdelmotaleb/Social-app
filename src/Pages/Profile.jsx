@@ -50,14 +50,12 @@ useEffect(() => {
     if (result?.message === "success") {
     // addToast({ title: "Something went wrong", color: "danger" });
 
-      // بعد الرفع، جلب البيانات الجديدة من السيرفر
       const updatedData = await getLoggedDataApi();
       if (updatedData?.message === "success") {
-        setUserData(updatedData.user); // تحديث الـ context بالبيانات الجديدة
+        setUserData(updatedData.user);
 
       }
 
-      // إعادة تعيين الـ preview وملف الصورة
       setImagePreview(null);
       setNewImage(null);
     } 
