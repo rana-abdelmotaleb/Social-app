@@ -1,5 +1,4 @@
 import { Dropdown, DropdownItem, DropdownMenu, DropdownTrigger } from '@heroui/react'
-import React from 'react'
 
 export default function CardDropDown({onOpen, setIsEditting  }) {
   return (

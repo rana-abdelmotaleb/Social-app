@@ -14,10 +14,6 @@ export default function AuthContextProvider( {children}) {
     const data = await getLoggedDataApi();
     if (data.message == "success") {
     setUserData(data.user)  
-      
-    
-   
-     
     }
   }
 useEffect(()=>{

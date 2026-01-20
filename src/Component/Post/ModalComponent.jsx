@@ -29,7 +29,7 @@ export default function ModalComponent({isOpen, onOpenChange,deleteFunction ,isD
                 <div className="flex flex-col items-center gap-3 text-center">
                   <i className="fa-solid fa-trash text-red-500 text-5xl animate-bounce"></i>
 
-                  <p className="text-gray-600 text-sm">
+                  <p className="text-gray-600 text-sm dark:text-white/75">
                     Are you sure you want to delete this {title}? <br />
                     <span className="font-semibold text-red-500">
                       This action cannot be undone.

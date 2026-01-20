@@ -8,5 +8,5 @@ export default function ProtectedRoute({children}) {
 const{isLoggedIn}=useContext(AuthContext)
 
 
-return isLoggedIn ? children : <LogIn/>
+return isLoggedIn ? children : <Navigate to={"/login"}/>
 }
