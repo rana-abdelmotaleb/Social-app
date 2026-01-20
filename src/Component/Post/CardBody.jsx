@@ -1,13 +1,7 @@
-import React from "react";
 
 export default function CardBody({ AvatarPost, caption }) {
-
-
-   
-
   return (
     <>
-   
           <p>{caption}</p>
           {AvatarPost && (
             <img

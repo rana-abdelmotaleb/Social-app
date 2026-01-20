@@ -80,11 +80,11 @@ useEffect(() => {
   const profileImage = imagePreview || userData?.photo || "/default-avatar.png";
 
  return (
-  <div className="flex items-center justify-center  py-20 px-4 bg-gray-100">
-    <div className="bg-white shadow-lg rounded-xl py-6 px-5 transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
+  <div className="flex items-center justify-center  py-20 px-4 bg-gray-100 dark:bg-black">
+    <div className="bg-white dark:bg-[#1D1F22] shadow-lg rounded-xl py-6 px-5 transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
       
       {/* صورة البروفايل */}
-      <div className="photo-wrapper p-2">
+      <div className="photo-wrapper p-2 ">
         <img
           className="w-32 h-32 rounded-full mx-auto object-cover border-4 border-gray-200 shadow-md transition-transform duration-300 hover:scale-110"
           src={profileImage}
@@ -98,17 +98,17 @@ useEffect(() => {
           {userData?.name || "User Name"}
         </h3>
 
-        <div className="text-gray-700 text-sm font-medium mb-4">
+        <div className="text-gray-700 dark:text-white/75 text-sm font-medium mb-4">
           {userData?.gender || "Gender not set"}
         </div>
 
         <table className="text-sm my-3 mx-auto w-full">
           <tbody>
-            <tr className="hover:bg-gray-100 transition-colors rounded">
+            <tr className="hover:bg-gray-100 dark:hover:bg-gray-800  transition-colors rounded">
               <td className="px-2 py-2 font-semibold">Email</td>
               <td className="px-2 py-2">{userData?.email}</td>
             </tr>
-            <tr className="hover:bg-gray-100 transition-colors rounded">
+            <tr className="hover:bg-gray-100 dark:hover:bg-gray-800  transition-colors rounded">
               <td className="px-2 py-2 font-semibold">Birthday</td>
               <td className="px-2 py-2">{formatDate(userData?.dateOfBirth)}</td>
             </tr>
@@ -117,7 +117,7 @@ useEffect(() => {
 
         {/* تغيير الصورة */}
         <div className="mt-4">
-          <label className="block text-sm font-medium text-gray-800 mb-2">
+          <label className="block text-sm font-medium dark:text-white/75 text-gray-800 mb-2">
             Change Profile Picture
           </label>
 

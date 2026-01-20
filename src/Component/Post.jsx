@@ -88,7 +88,7 @@ export default function Post({ post, commentLimit, callBack }) {
 
   // ========================== UI ==========================
   return (
-    <div className="bg-white w-full rounded-md shadow-md h-auto py-3 px-3 my-5">
+    <div className="dark:bg-[#1d1f22] bg-white  w-full rounded-md shadow-md h-auto py-3 px-3 my-5">
       <div className="w-full h-16 items-center flex justify-between">
         <CardHeader Avatar={post.user.photo} userName={post.user.name}  time={formatTime(post.createdAt)}  />
         {post.user._id === userData._id && <CardDropDown setIsEditting={setIsEditting} onOpen={onOpen} />}
@@ -220,13 +220,13 @@ export default function Post({ post, commentLimit, callBack }) {
       <PostActions postId={post.id} />
 
       <div className="flex items-center my-6">
-        <div className="flex-1 flex items-center bg-gray-100 rounded-full px-4 py-3 border border-gray-200 focus-within:ring-2 focus-within:ring-blue-400 transition">
+        <div className="flex-1 flex items-center bg-gray-100 rounded-full px-4 py-3 border dark:bg-[#545454] dark:text-gray-400 dark:border-none border-gray-200 focus-within:ring-2 focus-within:ring-blue-400 dark:focus-within:ring-blue-700  transition">
           <input
             value={commentContent}
             onChange={(e) => setCommentContent(e.target.value)}
             type="text"
             placeholder="Write a comment..."
-            className="flex-1 bg-transparent outline-none text-sm text-gray-700 placeholder-gray-400 pr-3"
+            className="flex-1 bg-transparent outline-none text-sm text-gray-700 dark:text-white  placeholder-gray-400 pr-3"
             disabled={isLoading}
           />
           {isLoading ? (
