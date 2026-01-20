@@ -85,7 +85,7 @@ export default function Register() {
       }}
     >
       {/* welcome */}
-      <div className="text-gray-300 text-center max-w-lg">
+      <div className="text-gray-300 text-center max-w-lg max-lg:mx-auto">
         <h1 className="text-5xl font-bold mb-6 drop-shadow-lg">Welcome</h1>
         <p className="text-lg leading-relaxed drop-shadow-md pb-10">
           Create your account and join us today. Fill in your details on the
@@ -97,12 +97,13 @@ export default function Register() {
         onSubmit={handleSubmit(handleregister)}
         className="flex justify-center lg:justify-end w-full"
       >
-        <div className="bg-white/95 dark:bg-[#1D1F22] backdrop-blur-md p-6 lg:p-8 rounded-2xl shadow-lg space-y-3 w-full max-w-md lg:max-w-xl lg:me-20">
+        <div className="bg-white/95 dark:bg-[#1D1F22] backdrop-blur-md p-6 lg:p-8 rounded-2xl shadow-lg space-y-3 w-full max-w-md lg:max-w-xl max-lg:mx-auto  lg:me-20">
           <h1 className="text-3xl font-bold text-center text-gray-800 mb-4 tracking-wide dark:text-white/75">
             Registeration Form
           </h1>
           <Input
             className="mb-2 block"
+            placeholder=" "
             variant="bordered"
             label="Name"
             type="text"
@@ -119,6 +120,7 @@ export default function Register() {
           {/* <p>{errors.name?.message}</p>  */}
           <Input
             className="mb-2 block"
+            placeholder=" "
             variant="bordered"
             label="Email"
             type="emil"
@@ -134,6 +136,7 @@ export default function Register() {
           />
           <Input
             className="mb-2 block"
+            placeholder=" "
             variant="bordered"
             label="Password"
             type="password"
@@ -149,6 +152,7 @@ export default function Register() {
           />
           <Input
             className="mb-2 block"
+            placeholder=" "
             variant="bordered"
             label="Confirm Password"
             type="password"
@@ -164,11 +168,11 @@ export default function Register() {
           />
           <Input
             className="mb-2 block"
+            placeholder=" "
             variant="bordered"
             label=" Date OF Birth"
             type="Date"
             {...register("dateOfBirth")}
-            placeholder=" "
             isInvalid={Boolean(errors.dateOfBirth?.message)}
             errorMessage={errors.dateOfBirth?.message}
             classNames={{

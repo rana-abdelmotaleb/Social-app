@@ -72,11 +72,12 @@ export default function LogIn() {
     console.log(data);
   }
   return (
-    <div className="min-h-screen relative grid grid-cols-1 lg:grid-cols-2 items-center bg-cover bg-center px-6 lg:px-16 py-10 ">
-      <img src={bgImage} className="absolute inset-0" />
+    <div className="min-h-screen relative grid grid-cols-1 xl:grid-cols-2 items-center  bg-cover bg-center px-6 lg:px-16 py-10 ">
+      <img src={bgImage} className="absolute inset-0 max-xl:h-full bg-cover w-full" />
+      <div className="bg-black/40 absolute inset-0 sm:hidden"></div>
       {/* welcome */}
-      <div className="text-gray-300 text-center max-w-lg">
-        <h1 className="text-5xl font-bold mb-6 drop-shadow-lg">
+      <div className="text-gray-300 text-center lg:max-w-lg">
+        <h1 className="text-5xl font-bold mb-6 drop-shadow-lg ">
           {" "}
           Welcome back!{" "}
         </h1>
@@ -90,7 +91,7 @@ export default function LogIn() {
         onSubmit={handleSubmit(handleLogin)}
         className="flex justify-center lg:justify-end w-full"
       >
-        <div className="bg-white/95 dark:bg-[#1D1F22] backdrop-blur-md p-6 lg:p-8 rounded-2xl shadow-lg space-y-3 w-full max-w-md lg:max-w-xl lg:me-20">
+        <div className="bg-white/95 dark:bg-[#1D1F22] backdrop-blur-md p-6 lg:p-8 rounded-2xl shadow-lg space-y-3 w-full max-w-md lg:max-w-xl max-lg:mx-auto lg:me-20">
           <h1 className="text-3xl font-bold text-center dark:text-white/75 text-gray-800 mb-4 tracking-wide">
             Login Form
           </h1>

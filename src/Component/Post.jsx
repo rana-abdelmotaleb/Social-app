@@ -88,7 +88,7 @@ export default function Post({ post, commentLimit, callBack }) {
 
   // ========================== UI ==========================
   return (
-    <div className="dark:bg-[#1d1f22] bg-white  w-full rounded-md shadow-md h-auto py-3 px-3 my-5">
+    <div className="dark:bg-[#1d1f22] bg-white  w-full rounded-md shadow-md h-auto py-3 px-3 my-5 max-sm:my-2">
       <div className="w-full h-16 items-center flex justify-between">
         <CardHeader Avatar={post.user.photo} userName={post.user.name}  time={formatTime(post.createdAt)}  />
         {post.user._id === userData._id && <CardDropDown setIsEditting={setIsEditting} onOpen={onOpen} />}
